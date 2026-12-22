@@ -7,7 +7,7 @@
 #ifdef __CLIENT
 
 import bool out_command( string& message, int& sayType ) from "client_main";
-import bool out_speak( string& message, int& sayType ) from "client_main";
+import bool out_speak( CritterCl& chosen, string& message, int& sayType ) from "client_main";
 
 class ReplaceSpeechFilter : MessageHandler
 {
@@ -192,11 +192,21 @@ bool InMessage( string& message, int& sayType, uint& senderCritterID, uint& dela
 bool OutMessage( string& message, int& sayType )
 {
 	CritterCl@ chosen = GetChosen();
-	ItemCl@ headItem = _CritGetItemHead( chosen );
-	if( valid( chosen ) )
+	if (chosen is null)
 	{
-		RunServerScriptUnsafe( "rp_chat@unsafe_stopTyping", 0, 0, 0, null, null );
+		return false;
 	}
+	bool send = HandleOutMessage(chosen, message, sayType);
+#ifdef __CORRODED_NET
+	if (!send && chosen.Param[CR_TYPING_TIME] > int( __FullSecond + __TypingDelay ) )
+#endif // __CORRODED_NET
+		RunServerScriptUnsafe( "rp_chat@unsafe_stopTyping", 0, 0, 0, null, null );
+	return send;
+}
+
+bool HandleOutMessage( CritterCl& chosen, string& message, int& sayType )
+{
+	ItemCl@ headItem = _CritGetItemHead( chosen );
 	
 	if( sayType == SAY_RADIO && FLAG( chosen.Param[ PLAYER_FLAGS ], PLAYER_FLAG_RADIO_SAFETY ) )
 	{
@@ -229,11 +239,11 @@ bool OutMessage( string& message, int& sayType )
 	}
 	else if( message.length() > 1 && message[0] == '|' )
 	{
-		return out_speak( message, sayType );
+		return out_speak( chosen, message, sayType );
 	}
 	else
 	{
-		ChatMessage@ chatMessage = ChatMessage( message, sayType, !valid( chosen ) ? 0 : chosen.Id );
+		ChatMessage@ chatMessage = ChatMessage( message, sayType, chosen.Id );
 		SpeechRemoveNonVerbalSymbols@ nvsFilter = SpeechRemoveNonVerbalSymbols(); 
 		chatMessage.OnOutMessage(nvsFilter);
 
@@ -260,12 +270,14 @@ bool OutMessage( string& message, int& sayType )
 		}
 	}
 
+#ifndef __CORRODED_NET
 	if( message.length() > 100 )
 	{
 		RunServerScriptUnsafe( "rp_chat@unsafe_SayRemote", sayType, 0, 0, message, null );
 		return false;
 	}
-	
+#endif // !__CORRODED_NET
+
 	if( sayType == SAY_PET )
 	{
 		int command = 0;
@@ -338,7 +350,7 @@ bool OutMessage( string& message, int& sayType )
 		}
 	}
 	
-	return out_speak( message, sayType );
+	return out_speak( chosen, message, sayType );
 }
 
 bool MapMessage( string& message, uint16& hexX, uint16& hexY, uint& color, uint& delay )

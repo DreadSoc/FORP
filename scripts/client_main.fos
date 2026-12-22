@@ -1930,9 +1930,8 @@ bool out_command( string& message, int& sayType )
     return false;
 }
 
-bool out_speak( string& message, int& sayType )
+bool out_speak( CritterCl& chosen, string& message, int& sayType )
 {
-    CritterCl@ chosen = GetChosen();
     if( chosen.IsDead() && sayType != SAY_NARATIVE )
     {
         Message( GetMsgStr( TEXTMSG_GAME, STR_DEAD_CANT_TALK ) );
@@ -1954,8 +1953,9 @@ bool out_speak( string& message, int& sayType )
 		return false;
 	}
 	
+#ifndef __CORRODED_NET
   	//Shaman radio listeners
-    if( valid( chosen ) && ( sayType == SAY_NORM || sayType == SAY_PET || sayType == SAY_SHOUT || sayType == SAY_WHISP || sayType == SAY_RADIO ) )
+    if( ( sayType == SAY_NORM || sayType == SAY_PET || sayType == SAY_SHOUT || sayType == SAY_WHISP || sayType == SAY_RADIO ) )
 	{
         RunServerScriptUnsafe( "radio@unsafe_OutMessage", sayType, 0, 0, message, null );
     }
@@ -2013,6 +2013,7 @@ bool out_speak( string& message, int& sayType )
 	{
 		return false;
 	}
+#endif // !__CORRODED_NET
 
 	return true;
 }

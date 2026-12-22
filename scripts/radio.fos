@@ -20,7 +20,14 @@ void _InitMicrophone( Item& item, bool firstTime )
     }
 }
 
+#ifndef __CORRODED_NET
 void unsafe_OutMessage( Critter& cr, int sayType, int p0, int p1, string@ msg, int[]@ p2 )
+{
+    RadioOutMessage(cr, sayType, msg);
+}
+#endif //!__CORRODED_NET
+
+void RadioOutMessage( Critter& cr, int sayType, string@ msg )
 {
 	if( cr.IsDead() )
 	{

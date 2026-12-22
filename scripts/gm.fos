@@ -500,7 +500,7 @@ void GM_say( Critter& player, string@ message )
 		SayLog( cr, saytype, message, "{ " + crInfo( player ) + " } " );
 	}
 	
-	unsafe_OutMessage( cr, saytype, 0, 0, message, null );
+	RadioOutMessage( cr, saytype, message );
 }
 
 void unsafe_answer_GM_say( Critter& player, int p0, int p1, int p2, string@ message, int[] @ p4 )
