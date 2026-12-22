@@ -323,24 +323,6 @@
 		cr.StatBase[ ST_MAX_CRITICAL ] -= int( HEAVY_HANDED_CRIT_MALUS ) * sign;
 	}
 
-	void changedParam_CR_TYPING_TIME(Critter& cr, uint, int oldValue)
-	{
-		if( oldValue > 0 && cr.ParamBase[ CR_TYPING_TIME ] > 0 ) 
-		{
-			return; 
-		}
-
-		if( oldValue == 0 && cr.ParamBase[ CR_TYPING_TIME ] > 0 )
-		{
-			return;
-		}
-
-		if( oldValue > 0 && cr.ParamBase[ CR_TYPING_TIME ] == 0 )
-		{
-			return;
-		}
-	}
-
 	int NextLevelNeedExp( Critter& cr )
 	{
 		int level = cr.Stat[ ST_LEVEL ];
