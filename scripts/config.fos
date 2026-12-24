@@ -292,7 +292,6 @@ void InitializeGame()							// Export
 	SetParameterChangeBehaviour( TRAIT_SURE_FOOTED, "parameters@changedParam_GoodNatured" );
 	SetParameterChangeBehaviour( TRAIT_HEAVY_HANDED, "parameters@changedParam_HeavyHanded" );
 	SetParameterChangeBehaviour( TRAIT_NERD, "parameters@changedParam_Jinxed" );
-	SetParameterChangeBehaviour( CR_TYPING_TIME, "parameters@changedParam_CR_TYPING_TIME" );
 	// SetParameterChangeBehaviour(ST_BASE_CRTYPE, "parameters@changedParam_BaseCrType");
     #  endif //!__CLIENT
     #  ifdef __CLIENT

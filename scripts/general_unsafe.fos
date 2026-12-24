@@ -152,6 +152,7 @@ void unsafe_MobGoHome( Critter& player, int param0, int param1, int param2, stri
 	}
 }
 
+#ifndef __CORRODED_NET
 void unsafe_radioHead( Critter& cr, int, int, int, string@ message, int[]@ ) 
 {
 	if( cr.IsDead() )
@@ -178,6 +179,7 @@ void unsafe_radioHead( Critter& cr, int, int, int, string@ message, int[]@ )
 		}
 	}		
 }
+#endif // !__CORRODED_NET
 
 void unsafe_contmenu_callback( Critter& player, int id, int screenId, int actionId, string@ command, int[] @ myArr )
 {
@@ -1689,10 +1691,12 @@ void getNaked( Critter& cr )
 	}
 }
 
+#ifndef __CORRODED_NET
 void unsafe_KnockSay( Critter& cr, int sayType, int param1, int param2, string@ message, int[]@ param4 ) 
 { 
 	cr.Say( sayType, message );
 }
+#endif // !__CORRODED_NET
 
 void unsafe_PetCommand( Critter& cr, int num, int val, int to, string@ message, int[]@ param4 ) 
 {

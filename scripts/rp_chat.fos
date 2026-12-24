@@ -7,6 +7,47 @@
 
 import void LookDataRefresh( Critter& critter ) from "main";
 
+#ifdef __CORRODED_NET
+bool player_communicate(Critter& cr, uint8& sayType, string& message)
+{
+	StopTyping( cr );
+	switch( sayType )
+	{
+		case( SAY_NORM ):
+			//RpCrSpoken(cr);
+			break;
+		case( SAY_EMOTE ):
+		//TODO: case( SAY_NARATIVE ):
+			break;
+		case( SAY_WHISP ):
+			// TODO: move to critter_spoken
+			//GM_Hear_Whisper(cr, message);
+			break;
+		case( SAY_SHOUT ):
+			//RpShoutAll(cr, message);
+			break;
+		case( SAY_RADIO ):
+		{
+			//TODO: RunServerScriptUnsafe( "general_unsafe@unsafe_radioHead", 0, 0, 0, message, null );
+			//GM_Hear_Radio(cr, message);
+			//GM_Hear_Whisper(cr, message);
+			break;
+		}
+		default:
+			return false;
+	}
+	// TODO: controlled_npcs
+
+	// TODO: move to critter_spoken
+	if( SayLog( cr, sayType, message ) == "" )
+	{
+		testInfo( cr, "Failed to log text: #" + cr.Id + " " + sayType + " '" + message + "'" );
+	}
+
+	return true;
+}
+#endif // __CORRODED_NETa
+
 bool sinfFLAG( Critter& player, uint flag )
 {
 	return FLAG( player.Param[ CR_SINF_MODE ], flag );
@@ -22,11 +63,13 @@ void unsafe_SetChatTarget( Critter& cr, int id, int, int, string@, int[]@ )
 	}
 }
 
+#ifndef __CORRODED_NET
 // Engine client chat is capped at 100 symbols, this proscedure is needed to overide it
 void unsafe_SayRemote( Critter& cr, int sayType, int, int, string@ message, int[]@ ) 
 {
 	cr.Say( sayType, message );
 }
+#endif // !__CORRODED_NET
 
 //Enables talk through owned NPC or any critter if you are GM
 bool SetChatTarget( Critter& cr, int id )
@@ -57,6 +100,7 @@ bool SetChatTarget( Critter& cr, int id )
 	return true;
 }
 
+#ifndef __CORRODED_NET
 void unsafe_CrSpoken( Critter& cr, int p0, int p1, int p2, string@ p3, int[]@ p4 )
 {
 	if( cr.ParamBase[ CR_SPOKEN ] != 0 )
@@ -493,6 +537,7 @@ void unsafe_SayLog( Critter& cr, int sayType, int, int, string@ message, int[]@ 
 		testInfo( cr, "Failed to log text: #" + cr.Id + " " + sayType + " '" + message + "'" );
 	}
 }
+#endif //!__CORRODED_NET
 
 void unsafe_stopTyping( Critter& cr, int, int, int, string@, int[]@ )
 {

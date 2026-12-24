@@ -3211,7 +3211,7 @@ void CritterRegen( Critter& cr )
 
 			int hp_after = cr.Stat[ ST_CURRENT_HP ];
 			int hp_delta = hp_after - hp_before;
-			if( hp_delta > 0 )
+			if( cr.IsPlayer() && hp_delta > 0 )
 			{
 				cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_REGENERATED_HP, "$regen" + hp_delta );
 			}

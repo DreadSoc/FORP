@@ -36,24 +36,23 @@ bool critter_check_move_item( Critter& cr, Item& item, uint8 toSlot, Item@ itemS
 	uint16 pid = item.GetProtoId( );
 	
 #ifdef __SERVER
+	#define BAIL	#(str_num)	if (cr.IsPlayer()) cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, str_num ); return false;
+
 	if( item.Proto.Item_Subtype == ITEM_SUBTYPE_BONDAGE && item.BONDAGE_STATE == BONDAGE_STATE_ON )
     {
-		cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_CANT_FREE_YOURSELF);
-		return false;
+		BAIL(STR_CANT_FREE_YOURSELF);
     }
 
 	if( ( toSlot == SLOT_ARMOR || toSlot == SLOT_HAND1 || toSlot == SLOT_HAND2 || toSlot == SLOT_HEAD ) && FLAG( item.BrokenFlags, BI_BROKEN ) )
 	{
-		cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_ITEM_BROKEN );
-		return false;
+		BAIL(STR_ITEM_BROKEN);
 	}
 
 	if( fromSlot == SLOT_ARMOR || toSlot == SLOT_ARMOR )
 	{
 		if( HandsTied( cr ) )
 		{
-			cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_FREE_HANDS );
-			return false;
+			BAIL(STR_FREE_HANDS);
 		}
 		
 		if( cr.IsPlayer() )
@@ -99,8 +98,7 @@ bool critter_check_move_item( Critter& cr, Item& item, uint8 toSlot, Item@ itemS
 	{
 		if( ( toSlot == SLOT_ARMOR && pid != PID_DOG_ARMOR ) || toSlot == SLOT_HAND2 || toSlot == SLOT_MISC )
 		{
-			cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_DOGS_CANT_DO_THAT );
-			return false;
+			BAIL(STR_DOGS_CANT_DO_THAT);
 		}
 	}
 
@@ -116,8 +114,7 @@ bool critter_check_move_item( Critter& cr, Item& item, uint8 toSlot, Item@ itemS
 				{
 					if( !FLAG( ground[i].Flags, ITEM_NO_BLOCK ) )
 					{
-						cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, STR_MOVE_TO_PLACE );
-						return false;
+						BAIL(STR_MOVE_TO_PLACE);
 					}
 				}
 			}
@@ -179,6 +176,7 @@ bool critter_check_move_item( Critter& cr, Item& item, uint8 toSlot, Item@ itemS
 		
 		LogItemMovement( cr, item, actionStr );
 	}
+	#undef BAIL
 #endif // __SERVER
 	
     // Drop

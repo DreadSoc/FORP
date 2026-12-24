@@ -6,7 +6,9 @@
 
 #ifdef __SERVER
 
+#ifndef __CORRODED_NET
 import void heard_radio_log_ch0( Critter& cr, string@ message ) from "rp_chat";
+#endif //!__CORRODED_NET
 
 void _InitMicrophone( Item& item, bool firstTime ) 
 {
@@ -20,6 +22,7 @@ void _InitMicrophone( Item& item, bool firstTime )
     }
 }
 
+#ifndef __CORRODED_NET
 void unsafe_OutMessage( Critter& cr, int sayType, int p0, int p1, string@ msg, int[]@ p2 )
 {
 	if( cr.IsDead() )
@@ -155,6 +158,7 @@ void unsafe_OutMessage( Critter& cr, int sayType, int p0, int p1, string@ msg, i
         }
     }
 }
+#endif //!__CORRODED_NET
 
 void EditRadioSettings( Critter& player, uint radioId ) // Export
 {
