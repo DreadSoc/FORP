@@ -181,11 +181,13 @@ bool InMessage( string& message, int& sayType, uint& senderCritterID, uint& dela
 		return true;
 	}
 
+	// TODO: reimplement on server
+#ifndef __CORRODED_NET
 	ChatMessage@ chatMessage = ChatMessage( message, sayType, senderCritterID );
 
 	chatMessage.OnInMessage( SpeechIllegibilityGenerator() );
 	chatMessage.InMessage( message, sayType );
-
+#endif // !__CORRODED_NET
 	return true;
 }
 
@@ -227,14 +229,15 @@ bool HandleOutMessage( CritterCl& chosen, string& message, int& sayType )
 		return out_command(message, sayType);
 	}
 
+	if( message.length() >= 2 &&( message[0] == '.' || message[0] == '/' ) && ( message[1] == 'p' || message[1] == 'P' || message[1] == 239 || message[1] == 207 ) )
+	{
+		sayType = SAY_PET;
+		message = substring( message, 2, message.length() - 2 );
+	}
+#ifndef __CORRODED_NET
 	if( message.length() >= 2 &&( message[0] == '.' || message[0] == '/' ) && ( message[1] == 205 || message[1] == 237 || message[1] == 'n' || message[1] == 'N' ) )
 	{
 		sayType = SAY_NARATIVE;
-		message = substring( message, 2, message.length() - 2 );
-	}
-	else if( message.length() >= 2 &&( message[0] == '.' || message[0] == '/' ) && ( message[1] == 'p' || message[1] == 'P' || message[1] == 239 || message[1] == 207 ) )
-	{
-		sayType = SAY_PET;
 		message = substring( message, 2, message.length() - 2 );
 	}
 	else if( message.length() > 1 && message[0] == '|' )
@@ -270,7 +273,6 @@ bool HandleOutMessage( CritterCl& chosen, string& message, int& sayType )
 		}
 	}
 
-#ifndef __CORRODED_NET
 	if( message.length() > 100 )
 	{
 		RunServerScriptUnsafe( "rp_chat@unsafe_SayRemote", sayType, 0, 0, message, null );

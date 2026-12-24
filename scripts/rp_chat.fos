@@ -14,24 +14,23 @@ bool player_communicate(Critter& cr, uint8& sayType, string& message)
 	switch( sayType )
 	{
 		case( SAY_NORM ):
-			// TODO: why only norm?
-			RpCrSpoken(cr);
+			//RpCrSpoken(cr);
 			break;
 		case( SAY_EMOTE ):
 		//TODO: case( SAY_NARATIVE ):
 			break;
 		case( SAY_WHISP ):
 			// TODO: move to critter_spoken
-			GM_Hear_Whisper(cr, message);
+			//GM_Hear_Whisper(cr, message);
 			break;
 		case( SAY_SHOUT ):
-			RpShoutAll(cr, message);
+			//RpShoutAll(cr, message);
 			break;
 		case( SAY_RADIO ):
 		{
 			//TODO: RunServerScriptUnsafe( "general_unsafe@unsafe_radioHead", 0, 0, 0, message, null );
-			GM_Hear_Radio(cr, message);
-			GM_Hear_Whisper(cr, message);
+			//GM_Hear_Radio(cr, message);
+			//GM_Hear_Whisper(cr, message);
 			break;
 		}
 		default:
@@ -101,12 +100,8 @@ bool SetChatTarget( Critter& cr, int id )
 	return true;
 }
 
-#ifdef __CORRODED_NET
-void RpCrSpoken( Critter& cr )
-#endif //__CORRODED_NET
 #ifndef __CORRODED_NET
 void unsafe_CrSpoken( Critter& cr, int p0, int p1, int p2, string@ p3, int[]@ p4 )
-#endif //!__CORRODED_NET
 {
 	if( cr.ParamBase[ CR_SPOKEN ] != 0 )
 	{
@@ -131,7 +126,6 @@ uint e_StopSpoken( uint[]@ values )
 	return 0;
 }
 
-#ifndef __CORRODED_NET
 void unsafe_SayChatMessage( Critter& cr, int sayType, int x, int y, string@ message, int[]@ IDs )
 {
 	if( cr.IsDead() && sayType != SAY_NARATIVE )
@@ -173,7 +167,6 @@ void unsafe_SayChatMessage( Critter& cr, int sayType, int x, int y, string@ mess
 	
 	cr.ParamBase[ CR_TALKING_TARGET_ID ] = last_target_id;
 }
-#endif //!__CORRODED_NET
 
 bool SayChatMessage( Critter& cr, int sayType, int x, int y, string@ message )
 {
@@ -386,12 +379,7 @@ void char_replace( string& text, uint8 from, uint8 to )
 	}
 }
 
-#ifdef __CORRODED_NET
-void GM_Hear_Radio( Critter& cr, string@ message )
-#endif //__CORRODED_NET
-#ifndef __CORRODED_NET
 void unsafe_GM_Hear_Radio( Critter& cr, int, int, int, string@ message, int[]@ )
-#endif //!__CORRODED_NET
 {
 	int[] channels;
 	bool ch0 = false;
@@ -440,12 +428,7 @@ void unsafe_GM_Hear_Radio( Critter& cr, int, int, int, string@ message, int[]@ )
     }
 }
 
-#ifdef __CORRODED_NET
-void GM_Hear_Whisper( Critter& cr, string@ message )
-#endif //__CORRODED_NET
-#ifndef __CORRODED_NET
 void unsafe_GM_Hear_Whisper( Critter& cr, int, int, int, string@ message, int[]@ )
-#endif //!__CORRODED_NET
 {
     Critter@[] crs;
     GetAllPlayers( crs );
@@ -482,12 +465,7 @@ void unsafe_GM_Hear_Whisper( Critter& cr, int, int, int, string@ message, int[]@
     }
 }
 
-#ifdef __CORRODED_NET
-void RpShoutAll( Critter& cr, string@ message )
-#endif //__CORRODED_NET
-#ifndef __CORRODED_NET
 void unsafe_shout_all( Critter& cr, int, int, int, string@ message, int[]@ )
-#endif //!__CORRODED_NET
 {
 	uint dist = 250;
 
@@ -552,7 +530,6 @@ void unsafe_shout_all( Critter& cr, int, int, int, string@ message, int[]@ )
 	seeing.resize(0);
 }
 
-#ifndef __CORRODED_NET
 void unsafe_SayLog( Critter& cr, int sayType, int, int, string@ message, int[]@ )
 {
 	if( SayLog( cr, sayType, message ) == "" )

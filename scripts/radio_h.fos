@@ -5,7 +5,9 @@
 	
 		#ifdef __SERVER
 			import void EditRadioSettings( Critter& player, uint radioId ) from "radio";
-			import void RadioOutMessage( Critter& cr, int sayType, string@ msg ) from "radio";
+			#ifndef __CORRODED_NET
+			import void unsafe_OutMessage( Critter& cr, int sayType, string@ msg ) from "radio";
+			#endif // !__CORRODED_NET
 		#endif // __SERVER
 		
 		#ifdef __CLIENT
